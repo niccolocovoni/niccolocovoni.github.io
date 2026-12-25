@@ -193,6 +193,13 @@
   .tl .item{margin:0 0 .9rem;}
   .tl .item .course{font-style:italic;}
   .tl .item .where{display:block;color:var(--muted);font-size:.92rem;}
+  .tag{
+    display:inline-block;margin-left:.6rem;padding:.12rem .6rem;
+    border:1px solid var(--rule);
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;
+  }
+  .tag:hover{background:var(--fg);color:var(--bg);}
 
   /* ---------- buttons / contact ---------- */
   .btn{
@@ -774,7 +781,7 @@
       </p>
       <p class="item">
         <span class="course">Philosophy of Language</span>, Sophia University Institute, Loppiano, Italy
-        <span class="where">Course for bachelor's students</span>
+        <span class="where">Course for bachelor's students <a class="tag" href="teaching/philosophy-of-language.html">Slides</a></span>
       </p>
       <p class="item">
         <span class="course">Logic, Game Theory and Happiness</span>, Sophia University Institute, Loppiano, Italy
