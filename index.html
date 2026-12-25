@@ -119,6 +119,14 @@
   .sec-title::after{content:"";flex:1;height:1px;background:var(--hair);}
 
   p{margin:0 0 1.1rem;}
+  /* running prose only: lists stay left-aligned */
+  @media(min-width:641px){
+    #about p,#research .lead,#coordination p:not(.action-row){
+      text-align:justify;
+      -webkit-hyphens:auto;hyphens:auto;
+      hyphenate-limit-chars:7 3 3;
+    }
+  }
   .masthead p,
   #cv p,
   #contact p{text-align:center;}
