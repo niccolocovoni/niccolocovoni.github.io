@@ -3,30 +3,47 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Niccolò Covoni</title>
+<title>Niccolò Covoni – Philosophy of Physics and Information</title>
+<meta name="description" content="Niccolò Covoni works in philosophy of physics and philosophy of information: entropy, quantum information, Relational Quantum Mechanics, and the metaphysics of science." />
+<link rel="canonical" href="https://niccolocovoni.github.io/" />
+<meta name="theme-color" content="#000000" />
+<meta name="color-scheme" content="dark" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://niccolocovoni.github.io/" />
+<meta property="og:title" content="Niccolò Covoni" />
+<meta property="og:description" content="Niccolò Covoni works in philosophy of physics and philosophy of information: entropy, quantum information, Relational Quantum Mechanics, and the metaphysics of science." />
+<meta property="og:image" content="https://niccolocovoni.github.io/images/share.jpg" />
+<meta property="og:image:width" content="800" />
+<meta property="og:image:height" content="420" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="preload" href="fonts/SourceSerif4-Regular.woff" as="font" type="font/woff" crossorigin />
 <style>
+  @font-face{font-family:"Source Serif 4";src:url("fonts/SourceSerif4-Regular.woff") format("woff");font-weight:400;font-style:normal;font-display:swap;}
+  @font-face{font-family:"Source Serif 4";src:url("fonts/SourceSerif4-RegularIt.woff") format("woff");font-weight:400;font-style:italic;font-display:swap;}
+  @font-face{font-family:"Source Serif 4";src:url("fonts/SourceSerif4-Semibold.woff") format("woff");font-weight:600 700;font-style:normal;font-display:swap;}
   :root{
     --bg:#000000;
     --fg:#f4f4f4;
     --muted:#9a9a9a;
-    --hair:#3a3a3a;
-    --line:#f4f4f4;
+    --hair:#2e2e2e;
+    --rule:#6a6a6a;
     --maxw:760px;
   }
   *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
+  html{scroll-behavior:smooth;scroll-padding-top:2.4rem;}
   body{
     margin:0;
     background:var(--bg);
     color:var(--fg);
-    font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    font-family:"Source Serif 4",Georgia,serif;
     line-height:1.7;
     font-size:18px;
     -webkit-font-smoothing:antialiased;
     text-rendering:optimizeLegibility;
   }
-  a{color:var(--fg);text-decoration:none;border-bottom:1px solid var(--fg);transition:opacity .15s;}
-  a:hover{opacity:.55;}
+  a{color:var(--fg);text-decoration:none;border-bottom:1px solid var(--rule);transition:border-color .15s,color .15s;}
+  a:hover{border-color:var(--fg);}
 
   /* ---------- top navigation ---------- */
   header.topbar{
@@ -46,10 +63,17 @@
     font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;
     border:none;color:var(--muted);
   }
-  nav.top .links a:hover{color:var(--fg);opacity:1;}
-  @media(max-width:560px){
-    nav.top{flex-direction:column;gap:.6rem;}
-    nav.top .links{gap:1.1rem;}
+  nav.top .links a:hover{color:var(--fg);}
+  @media(max-width:760px){
+    nav.top{padding:0;}
+    nav.top .links{
+      flex-wrap:nowrap;justify-content:flex-start;gap:1.4rem;
+      overflow-x:auto;padding:.95rem 1.6rem;scrollbar-width:none;
+      -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 1.4rem,#000 calc(100% - 2.6rem),transparent);
+      mask-image:linear-gradient(90deg,transparent 0,#000 1.4rem,#000 calc(100% - 2.6rem),transparent);
+    }
+    nav.top .links::-webkit-scrollbar{display:none;}
+    nav.top .links a{white-space:nowrap;}
   }
 
   main{max-width:var(--maxw);margin:0 auto;padding:0 1.6rem;}
@@ -57,13 +81,12 @@
   /* ---------- masthead ---------- */
   .masthead{
     display:flex;flex-direction:column;align-items:center;
-    text-align:center;padding:4rem 0 1rem;
+    text-align:center;padding:4rem 0 2.4rem;
   }
   .masthead .photo{
     width:196px;height:196px;border-radius:50%;
     object-fit:cover;object-position:62% 50%;
-    border:1px solid var(--hair);
-    box-shadow:0 6px 30px rgba(255,255,255,.08);
+    filter:grayscale(1) contrast(1.04);
   }
   .masthead h1{
     font-size:2.15rem;font-weight:600;letter-spacing:-.01em;
@@ -75,8 +98,7 @@
     color:var(--muted);
   }
   .masthead .role .position{
-    display:inline-block;color:var(--fg);font-weight:600;
-    border-bottom:1px solid var(--hair);
+    color:var(--fg);font-weight:600;border-bottom:none;
   }
   .masthead .role .interests{display:block;margin-top:.35rem;}
   .masthead .primary-contact{
@@ -86,8 +108,8 @@
   }
 
   /* ---------- sections ---------- */
-  section{padding:3rem 0;border-top:1px solid var(--hair);}
-  #about{padding-top:2.4rem;}
+  section{padding:2.6rem 0;}
+  #about{border-top:1px solid var(--hair);}
   .sec-title{
     font-family:"Helvetica Neue",Arial,sans-serif;
     font-size:.74rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
@@ -97,12 +119,12 @@
   .sec-title::after{content:"";flex:1;height:1px;background:var(--hair);}
 
   p{margin:0 0 1.1rem;}
-  main section p{text-align:justify;text-justify:inter-word;}
   .masthead p,
   #cv p,
   #contact p{text-align:center;}
   .lead{font-size:1.16rem;line-height:1.6;}
   .subtle{color:var(--muted);}
+  .nowrap{white-space:nowrap;}
 
   /* ---------- research / lists ---------- */
   .group{margin-bottom:2.2rem;}
@@ -111,34 +133,42 @@
     font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;
     color:var(--muted);margin:0 0 1rem;font-weight:700;
   }
-  ol.refs{list-style:none;counter-reset:r;padding:0;margin:0;}
+  ol.refs{list-style:none;padding:0;margin:0;}
   ol.refs li{
-    counter-increment:r;
-    position:relative;
-    padding:0 0 1.25rem 2.2rem;
-    font-size:.98rem;line-height:1.55;
+    display:grid;grid-template-columns:4.2rem minmax(0,1fr);
+    padding:0 0 1.35rem;line-height:1.5;
   }
-  ol.refs li::before{
-    content:counter(r);
-    position:absolute;left:0;top:.05rem;
+  ol.refs.dated li{grid-template-columns:7.2rem minmax(0,1fr);}
+  .mark{
     font-family:"Helvetica Neue",Arial,sans-serif;
-    font-size:.7rem;font-weight:700;color:var(--muted);
-    width:1.4rem;height:1.4rem;border:1px solid var(--hair);border-radius:50%;
-    display:flex;align-items:center;justify-content:center;
+    font-size:.76rem;line-height:1.95;color:var(--muted);
+    font-variant-numeric:tabular-nums;
   }
-  ol.refs li cite{font-style:italic;}
-  ol.refs li .venue{color:var(--muted);}
+  /* repeated years stay readable to screen readers */
+  .mark.same{opacity:0;}
+  .refs .title{display:block;color:var(--fg);}
+  .refs .authors,.refs .venue{color:var(--muted);font-size:.9rem;}
+  .refs .authors{display:block;}
+  .refs .more{font-size:.9rem;white-space:nowrap;}
+  details summary{
+    cursor:pointer;color:var(--muted);list-style:none;
+    font-family:"Helvetica Neue",Arial,sans-serif;font-size:.8rem;
+    padding:.3rem 0;
+  }
+  details summary::-webkit-details-marker{display:none;}
+  details summary::before{content:"+";display:inline-block;width:1.1rem;}
+  details[open] summary::before{content:"–";}
+  details[open] summary{margin-bottom:1rem;}
+  details summary:hover{color:var(--fg);}
 
-
-  .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:0 0 2.2rem;}
-  .card{border:1px solid var(--hair);padding:1.05rem 1.1rem;min-height:120px;}
-  .card h3{font-family:"Helvetica Neue",Arial,sans-serif;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--fg);margin:0 0 .65rem;font-weight:700;}
-  .card p{font-size:.94rem;line-height:1.55;color:var(--muted);margin:0;text-align:left;}
+  .topics{margin:1.6rem 0 0;}
+  .topics>div{display:grid;grid-template-columns:14.5rem minmax(0,1fr);padding:0 0 .9rem;}
+  .topics dt{color:var(--fg);font-size:.94rem;line-height:1.6;}
+  .topics dd{margin:0;color:var(--muted);font-size:.94rem;line-height:1.6;}
   @media(max-width:640px){
-    .cards{grid-template-columns:1fr;}
-    main section p{text-align:left;}
-    #cv p,
-    #contact p{text-align:center;}
+    .topics>div{grid-template-columns:1fr;}
+    ol.refs li,ol.refs.dated li{grid-template-columns:1fr;}
+    .mark.same{display:none;}
   }
 
   /* ---------- teaching ---------- */
@@ -164,7 +194,7 @@
     font-family:"Helvetica Neue",Arial,sans-serif;
     font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;
   }
-  .btn:hover{background:var(--fg);color:var(--bg);opacity:1;}
+  .btn:hover{background:var(--fg);color:var(--bg);}
   .action-row{text-align:center;margin-top:1.8rem;}
   .links-row{
     display:flex;flex-wrap:wrap;gap:1.1rem;margin-top:1.8rem;
@@ -192,7 +222,7 @@
   .links-row a svg{width:20px;height:20px;display:block;position:relative;z-index:1;
     transition:transform .35s cubic-bezier(.22,1,.36,1);}
   .links-row a:hover{
-    color:var(--bg);border-color:var(--fg);opacity:1;
+    color:var(--bg);border-color:var(--fg);
     transform:translateY(-3px);
     box-shadow:0 8px 22px rgba(255,255,255,.14);
   }
@@ -205,7 +235,14 @@
   .links-row a:nth-child(3){animation-delay:.19s;}
   .links-row a:nth-child(4){animation-delay:.26s;}
   .links-row a:nth-child(5){animation-delay:.33s;}
+  .links-row a:nth-child(6){animation-delay:.4s;}
+  .links-row a:nth-child(7){animation-delay:.47s;}
   @keyframes rise{to{opacity:1;transform:translateY(0);}}
+
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .links-row a{animation:none;opacity:1;transform:none;}
+  }
 
   footer{
     border-top:1px solid var(--hair);text-align:center;
@@ -214,6 +251,8 @@
     font-size:.72rem;letter-spacing:.1em;color:var(--muted);
   }
   footer p{margin:.25rem 0;}
+  footer .made-with{display:flex;align-items:center;justify-content:center;gap:.6rem;margin:1.1rem 0;color:var(--fg);}
+  footer .made-with svg{width:32px;height:32px;flex:none;}
   ::selection{background:#f4f4f4;color:#000;}
 </style>
 </head>
@@ -244,7 +283,7 @@
          alt="Niccolò Covoni" />
     <h1>Niccolò Covoni</h1>
     <div class="role">
-      <a class="position" href="https://www.sophiauniversity.org/it/portfolio/niccolo-covoni/" target="_blank" rel="noopener">Assistant Professor at Sophia University Institute</a>
+      <a class="position" href="https://www.sophiauniversity.org/it/portfolio/niccolo-covoni/" target="_blank" rel="noopener">Fixed-Term Assistant Professor at Sophia University Institute, <span class="nowrap">2027–2030</span></a>
       <span class="interests">Philosophy of Physics &middot; Philosophy of Information</span>
     </div>
     <p class="primary-contact">
@@ -273,10 +312,10 @@
       hosted by Professor Eugene Y. S. Chua.
     </p>
     <p>
-      I completed my PhD at the <a href="https://www.uniurb.it/" target="_blank" rel="noopener">University of Urbino Carlo Bo</a>
+      I am completing my PhD at the <a href="https://www.uniurb.it/" target="_blank" rel="noopener">University of Urbino Carlo Bo</a>
       (Research Methods in Science and Technology program) and at the Institute of Philosophy (ISFI) of the
       <a href="https://www.usi.ch/en/education/master/philosophy" target="_blank" rel="noopener">Università della Svizzera italiana</a>
-      (USI) in Lugano. My PhD project was supervised by Professor Claudio Calosi and Professor Vincenzo Fano. It investigated whether
+      (USI) in Lugano. The defense is scheduled for 25 January 2027. My PhD project, supervised by Professor Claudio Calosi and Professor Vincenzo Fano, investigates whether
       a physically significant notion of information can be articulated across thermodynamics, statistical mechanics, Shannon
       information theory, and quantum theory, focusing especially on Gibbs, Shannon, and von Neumann entropy.
     </p>
@@ -297,24 +336,24 @@
       quantum theory, and the relational structure of physical reality.
     </p>
 
-    <div class="cards">
-      <div class="card">
-        <h3>Philosophy of Information</h3>
-        <p>Conceptual and ontological questions concerning information, entropy, correlations, and physical representation.</p>
+    <dl class="topics">
+      <div>
+        <dt>Philosophy of Information</dt>
+        <dd>Conceptual and ontological questions concerning information, entropy, correlations, and physical representation.</dd>
       </div>
-      <div class="card">
-        <h3>Quantum Foundations</h3>
-        <p>Relational Quantum Mechanics, quantum information, measurement, probability, and Segal entropy.</p>
+      <div>
+        <dt>Quantum Foundations</dt>
+        <dd>Relational Quantum Mechanics, quantum information, measurement, probability, and Segal entropy.</dd>
       </div>
-      <div class="card">
-        <h3>Entropy and Thermodynamics</h3>
-        <p>Foundational issues in thermodynamics, statistical mechanics, Shannon entropy, and von Neumann entropy.</p>
+      <div>
+        <dt>Entropy and Thermodynamics</dt>
+        <dd>Foundational issues in thermodynamics, statistical mechanics, Shannon entropy, and von Neumann entropy.</dd>
       </div>
-      <div class="card">
-        <h3>Metaphysics of Science</h3>
-        <p>Scientific realism, perspectivism, relational ontology, models, abstraction, and fundamentality.</p>
+      <div>
+        <dt>Metaphysics of Science</dt>
+        <dd>Scientific realism, perspectivism, relational ontology, models, abstraction, and fundamentality.</dd>
       </div>
-    </div>
+    </dl>
   </section>
 
   <!-- ===== RESEARCH COORDINATION ===== -->
@@ -332,16 +371,16 @@
         quantum computers and the foundations of quantum computation as a paradigmatic case of the interplay
         between physical systems and information processing.
       </p>
-      <div class="cards">
-        <div class="card">
-          <h3>Role</h3>
-          <p>Coordinator, with Marco Sanchioni as co-coordinator.</p>
-        </div>
-        <div class="card">
-          <h3>Focus</h3>
-          <p>Information theory, complexity, emergence, cognition, relational interpretation, and quantum computation.</p>
-        </div>
+      <dl class="topics">
+        <div>
+        <dt>Role</dt>
+        <dd>Coordinator, with Marco Sanchioni as co-coordinator.</dd>
       </div>
+        <div>
+        <dt>Focus</dt>
+        <dd>Information theory, complexity, emergence, cognition, relational interpretation, and quantum computation.</dd>
+      </div>
+    </dl>
       <p class="action-row">
         <a class="btn" href="https://sankio23.github.io/icts-website/research/ci2.html" target="_blank" rel="noopener">Visit CI²</a>
       </p>
@@ -356,13 +395,21 @@
       <h3>Books</h3>
       <ol class="refs">
         <li>
-          Rovelli, C., Covoni, N., &amp; Di Biagio, A. <cite>Tractatus Quanticus</cite>.
-          <span class="venue">Wiley. Forthcoming April 2027. ISBN 978-1-394-44530-1.</span>
-          <a href="https://www.wiley.com/en-jp/shop/general-philosophy/tractatus-quanticus-p-9781394445301" target="_blank" rel="noopener">Publisher page</a>
+          <span class="mark">2027</span>
+          <div>
+            <span class="title">Tractatus Quanticus</span>
+            <span class="authors">Rovelli, C., Covoni, N., &amp; Di Biagio, A.</span>
+            <span class="venue">Wiley. Forthcoming April 2027. ISBN 978-1-394-44530-1.</span>
+            <span class="more"><a href="https://www.wiley.com/en-jp/shop/general-philosophy/tractatus-quanticus-p-9781394445301" target="_blank" rel="noopener">Publisher page</a></span>
+          </div>
         </li>
         <li>
-          Covoni, N., Di Biagio, A., &amp; Rovelli, C. <cite>Tractatus Quanticus</cite>.
-          <span class="venue">Adelphi. Italian edition under contract.</span>
+          <span class="mark"></span>
+          <div>
+            <span class="title">Tractatus Quanticus</span>
+            <span class="authors">Covoni, N., Di Biagio, A., &amp; Rovelli, C.</span>
+            <span class="venue">Adelphi. Italian edition under contract.</span>
+          </div>
         </li>
       </ol>
     </div>
@@ -371,8 +418,12 @@
       <h3>Preprints</h3>
       <ol class="refs">
         <li>
-          Covoni, N., &amp; Rovelli, C. <cite>Tractatus Quanticus</cite>.
-          <a href="https://arxiv.org/abs/2512.06034" target="_blank" rel="noopener">arXiv:2512.06034</a>
+          <span class="mark">2025</span>
+          <div>
+            <span class="title">Tractatus Quanticus</span>
+            <span class="authors">Covoni, N., &amp; Rovelli, C.</span>
+            <span class="more"><a href="https://arxiv.org/abs/2512.06034" target="_blank" rel="noopener">arXiv:2512.06034</a></span>
+          </div>
         </li>
       </ol>
     </div>
@@ -381,87 +432,134 @@
       <h3>Journal Articles, Book Chapters, and Proceedings</h3>
       <ol class="refs">
         <li>
-          Covoni, N., &amp; Sanchioni, M. (2026). <cite>Entanglement, relative facts, and the meaning of information in relational quantum mechanics</cite>.
-          <span class="venue">European Journal for Philosophy of Science, 16, Article 99.</span>
-          <a href="https://doi.org/10.1007/s13194-026-00806-0" target="_blank" rel="noopener">DOI</a>
+          <span class="mark">2026</span>
+          <div>
+            <span class="title">Entanglement, relative facts, and the meaning of information in relational quantum mechanics</span>
+            <span class="authors">Covoni, N., &amp; Sanchioni, M.</span>
+            <span class="venue">European Journal for Philosophy of Science, 16, Article 99.</span>
+            <span class="more"><a href="https://doi.org/10.1007/s13194-026-00806-0" target="_blank" rel="noopener">DOI</a></span>
+          </div>
         </li>
         <li>
-          Covoni, N., &amp; Sanchioni, M. (2026). <cite>Relationality without Agents: Quantum Correlations and the
-          Limits of QBism</cite>. <span class="venue">In A. S. Stefanov &amp; V. Lyubenova (Eds.),
-          <em>Niels Bohr and Contemporary Philosophy of Science</em> (pp. 61–86). Minkowski Institute Press.</span>
-          <a href="https://www.minkowskiinstitute.com/mip/books/Bohr2025.html" target="_blank" rel="noopener">Volume</a>
+          <span class="mark same">2026</span>
+          <div>
+            <span class="title">Relationality without Agents: Quantum Correlations and the Limits of QBism</span>
+            <span class="authors">Covoni, N., &amp; Sanchioni, M.</span>
+            <span class="venue">In A. S. Stefanov &amp; V. Lyubenova (Eds.), <em>Niels Bohr and Contemporary Philosophy of Science</em> (pp. 61–86). Minkowski Institute Press.</span>
+            <span class="more"><a href="https://www.minkowskiinstitute.com/mip/books/Bohr2025.html" target="_blank" rel="noopener">Volume</a></span>
+          </div>
         </li>
         <li>
-          Fano, V., &amp; Covoni, N. (2026). <cite>Phenomenological Elements in Carnap’s Aufbau:
-          The Epistemological Role of Sensible Intuition</cite>.
-          <span class="venue">Sophia, XVIII(2026-1), 29–51.</span>
-          <a href="https://journal.sophiauniversity.org/wp-content/uploads/2026/06/Fano-Covoni-da-Sophia-2026-1.pdf" target="_blank" rel="noopener">PDF</a>
+          <span class="mark same">2026</span>
+          <div>
+            <span class="title">Phenomenological Elements in Carnap’s Aufbau: The Epistemological Role of Sensible Intuition</span>
+            <span class="authors">Fano, V., &amp; Covoni, N.</span>
+            <span class="venue">Sophia, XVIII(2026-1), 29–51.</span>
+            <span class="more"><a href="https://journal.sophiauniversity.org/wp-content/uploads/2026/06/Fano-Covoni-da-Sophia-2026-1.pdf" target="_blank" rel="noopener">PDF</a></span>
+          </div>
         </li>
         <li>
-          Covoni, N., &amp; Sanchioni, M. (2026). <cite>Relational Information — Towards a New Kind of
-          Information in Quantum Mechanics</cite>. <span class="venue">Foundations of Physics, 56(14).</span>
-          <a href="https://doi.org/10.1007/s10701-026-00916-y" target="_blank" rel="noopener">DOI</a>
+          <span class="mark same">2026</span>
+          <div>
+            <span class="title">Relational Information — Towards a New Kind of Information in Quantum Mechanics</span>
+            <span class="authors">Covoni, N., &amp; Sanchioni, M.</span>
+            <span class="venue">Foundations of Physics, 56(1), Article 14.</span>
+            <span class="more"><a href="https://doi.org/10.1007/s10701-026-00916-y" target="_blank" rel="noopener">DOI</a></span>
+          </div>
         </li>
         <li>
-          Covoni, N., Fano, V., &amp; Sanchioni, M. (2026). <cite>Relational Quantum Mechanics and (Soft)
-          Perspectivism</cite>. <span class="venue">Foundations of Physics, 56(6).</span>
-          <a href="https://doi.org/10.1007/s10701-025-00906-6" target="_blank" rel="noopener">DOI</a>
+          <span class="mark same">2026</span>
+          <div>
+            <span class="title">Relational Quantum Mechanics and (Soft) Perspectivism</span>
+            <span class="authors">Covoni, N., Fano, V., &amp; Sanchioni, M.</span>
+            <span class="venue">Foundations of Physics, 56(1), Article 6.</span>
+            <span class="more"><a href="https://doi.org/10.1007/s10701-025-00906-6" target="_blank" rel="noopener">DOI</a></span>
+          </div>
         </li>
         <li>
-          Covoni, N., Marcacci, F., &amp; Tarozzi, G. (2025). <cite>From Neo-Idealistic Historicism to
-          Geymonat’s Materialistic and Agazzi’s Objectivistic Realism: The Roots of the Italian Philosophy of
-          Science</cite>. <span class="venue">Bioethics, 11(2), 129–140.</span>
+          <span class="mark">2025</span>
+          <div>
+            <span class="title">From Neo-Idealistic Historicism to Geymonat’s Materialistic and Agazzi’s Objectivistic Realism: The Roots of the Italian Philosophy of Science</span>
+            <span class="authors">Covoni, N., Marcacci, F., &amp; Tarozzi, G.</span>
+            <span class="venue">Bioethics Update, 11(2), 129–140.</span>
+            <span class="more"><a href="https://doi.org/10.24875/BUP.25000013" target="_blank" rel="noopener">DOI</a></span>
+          </div>
         </li>
         <li>
-          Galli, G., &amp; Covoni, N. (2025). <cite>A (Quasi-)Mathematical Theory of Public Language</cite>.
-          <span class="venue">Contributions of the Austrian Ludwig Wittgenstein Society.</span>
+          <span class="mark same">2025</span>
+          <div>
+            <span class="title">A (Quasi-)Mathematical Theory of Public Language</span>
+            <span class="authors">Galli, G., &amp; Covoni, N.</span>
+            <span class="venue">Contributions of the Austrian Ludwig Wittgenstein Society.</span>
+          </div>
         </li>
         <li>
-          Covoni, N., &amp; Tarozzi, G. (2025). <cite>Tra realismo e neopositivismo: l’eredità di Ludovico
-          Geymonat e Evandro Agazzi nella filosofia della scienza italiana</cite>.
-          <span class="venue">In <em>Bíos theôrêtikós e bíos praktikós. Studi offerti a Fabio Minazzi per i suoi
-          settant’anni.</em> Mimesis: Italy. ISBN 979-12-22-32433-3.</span>
+          <span class="mark same">2025</span>
+          <div>
+            <span class="title">Tra realismo e neopositivismo: l’eredità di Ludovico Geymonat e Evandro Agazzi nella filosofia della scienza italiana</span>
+            <span class="authors">Covoni, N., &amp; Tarozzi, G.</span>
+            <span class="venue">In <em>Bíos theôrêtikós e bíos praktikós. Studi offerti a Fabio Minazzi per i suoi settant’anni.</em> Mimesis: Italy. ISBN 979-12-22-32433-3.</span>
+          </div>
         </li>
         <li>
-          Covoni, N. (2024). <cite>From Shannon to von Neumann: A Partial Understanding of Information</cite>.
-          <span class="venue">In Atti del XLIV Congresso Nazionale Sisfa – Firenze 2024 (2025), 43_10, pp.
-          89–94.</span>
-          <a href="https://doi.org/10.6093/978-88-6887-352-3-10" target="_blank" rel="noopener">DOI</a>
+          <span class="mark same">2025</span>
+          <div>
+            <span class="title">From Shannon to von Neumann: A Partial Understanding of Information</span>
+            <span class="authors">Covoni, N.</span>
+            <span class="venue">In <em>Atti del XLIV Congresso Nazionale SISFA – Firenze 2024</em>, 89–94.</span>
+            <span class="more"><a href="https://doi.org/10.6093/978-88-6887-352-3-10" target="_blank" rel="noopener">DOI</a></span>
+          </div>
         </li>
         <li>
-          Covoni, N., Macchia, G., Pietrini, D., &amp; Tarozzi, G. (2024). <cite>Non-standard realistic models
-          of quantum phenomena and new forms of complementarity</cite>.
-          <span class="venue">In Proceedings of AIPS Academy, Brussels.</span>
-          <a href="https://resources.illc.uva.nl/CRAIPS/uploaded_files/uploadlibraryitem/cr.aips.3.covonietal.pdf" target="_blank" rel="noopener">PDF</a>
+          <span class="mark same">2025</span>
+          <div>
+            <span class="title">Non-standard realistic models of quantum phenomena and new forms of complementarity</span>
+            <span class="authors">Covoni, N., Macchia, G., Pietrini, D., &amp; Tarozzi, G.</span>
+            <span class="venue">Comptes Rendus de l’Académie Internationale de Philosophie des Sciences, 3, 39–54.</span>
+            <span class="more"><a href="https://resources.illc.uva.nl/CRAIPS/uploaded_files/uploadlibraryitem/cr.aips.3.covonietal.pdf" target="_blank" rel="noopener">PDF</a></span>
+          </div>
         </li>
         <li>
-          Covoni, N., Corti, A., &amp; Fano, V. (2024). <cite>A Model-based Form of Naturalised
-          Metaphysics</cite>. <span class="venue">Revista Portuguesa de Filosofia, 80(4), 783–818.</span>
-          <a href="https://doi.org/10.17990/RPF/2024_80" target="_blank" rel="noopener">DOI</a>
+          <span class="mark">2024</span>
+          <div>
+            <span class="title">A Model-based Form of Naturalised Metaphysics</span>
+            <span class="authors">Covoni, N., Corti, A., &amp; Fano, V.</span>
+            <span class="venue">Revista Portuguesa de Filosofia, 80(4), 783–818.</span>
+            <span class="more"><a href="https://doi.org/10.17990/RPF/2024_80_4_0783" target="_blank" rel="noopener">DOI</a></span>
+          </div>
         </li>
         <li>
-          Covoni, N., &amp; Tarozzi, G. (2024). <cite>Empiricism and Realism Reconciled in Agazzi’s Conception
-          of Scientific Objectivity</cite>.
-          <span class="venue">Distinctio: Journal of Intersubjective Studies, 3(1), 47–55.</span>
-          <a href="https://doi.org/10.56550/d.3.1.2" target="_blank" rel="noopener">DOI</a>
+          <span class="mark same">2024</span>
+          <div>
+            <span class="title">Empiricism and Realism Reconciled in Agazzi’s Conception of Scientific Objectivity</span>
+            <span class="authors">Covoni, N., &amp; Tarozzi, G.</span>
+            <span class="venue">Distinctio: Journal of Intersubjective Studies, 3(1), 47–55.</span>
+            <span class="more"><a href="https://doi.org/10.56550/d.3.1.2" target="_blank" rel="noopener">DOI</a></span>
+          </div>
         </li>
         <li>
-          Covoni, N., &amp; Zipoli Caiani, S. (2024). <cite>Levels of Abstraction as Family Resemblances from
-          the Classical to the Quantum Mechanical Representation of Reality</cite>.
-          <span class="venue">In Proceedings of the 45th International Wittgenstein Symposium 2024, <em>Facets of
-          Reality — Contemporary Debates.</em></span>
+          <span class="mark same">2024</span>
+          <div>
+            <span class="title">Levels of Abstraction as Family Resemblances from the Classical to the Quantum Mechanical Representation of Reality</span>
+            <span class="authors">Covoni, N., &amp; Zipoli Caiani, S.</span>
+            <span class="venue">In Proceedings of the 45th International Wittgenstein Symposium 2024, <em>Facets of Reality — Contemporary Debates.</em></span>
+          </div>
         </li>
         <li>
-          Ciardi, M., &amp; Covoni, N. (2024). <cite>La profezia di Ada Lovelace. L’intelligenza artificiale
-          prima di Turing</cite>.
-          <span class="venue">In <em>Filosofia dell’intelligenza artificiale. Sfide etiche e teoriche.</em>
-          Bologna: Il Mulino. ISBN 978-88-15-38737-0.</span>
+          <span class="mark same">2024</span>
+          <div>
+            <span class="title">La profezia di Ada Lovelace. L’intelligenza artificiale prima di Turing</span>
+            <span class="authors">Ciardi, M., &amp; Covoni, N.</span>
+            <span class="venue">In <em>Filosofia dell’intelligenza artificiale. Sfide etiche e teoriche.</em> Bologna: Il Mulino. ISBN 978-88-15-38737-0.</span>
+          </div>
         </li>
         <li>
-          Ciardi, M., &amp; Covoni, N. (2023). <cite>Dalla mano per calcolare ai calcolatori per la mano.
-          Sull’origine del pensiero numerico</cite>.
-          <span class="venue">Firenze: Guide Museo e Istituto Fiorentino di Preistoria.
-          ISBN 979-12-80445-06-3.</span>
+          <span class="mark">2023</span>
+          <div>
+            <span class="title">Dalla mano per calcolare ai calcolatori per la mano. Sull’origine del pensiero numerico</span>
+            <span class="authors">Ciardi, M., &amp; Covoni, N.</span>
+            <span class="venue">Firenze: Guide Museo e Istituto Fiorentino di Preistoria. ISBN 979-12-80445-06-3.</span>
+          </div>
         </li>
       </ol>
     </div>
@@ -474,91 +572,155 @@
 
     <div class="group">
       <h3>Invited Talks</h3>
-      <ol class="refs">
+      <ol class="refs dated">
         <li>
-          27–30/05/2027. Invited speaker, <cite>Foundations of Quantum Theory</cite> session.
-          <span class="venue"><a href="https://ndfpconference.org/program/" target="_blank" rel="noopener">New Directions in the Foundations of Physics</a>, Hotel Bohinj, Slovenia.</span>
+          <span class="mark">27–30 May 2027</span>
+          <div>
+            <span class="title">Invited speaker, Foundations of Quantum Theory session</span>
+            <span class="venue"><a href="https://ndfpconference.org/program/" target="_blank" rel="noopener">New Directions in the Foundations of Physics</a>, Hotel Bohinj, Slovenia.</span>
+          </div>
         </li>
         <li>
-          23/04/2026. <cite>Relational Information Towards a New Kind of Information in Quantum Mechanics</cite>.
-          <span class="venue">Weekly Meeting, Departamento de Física Teórica, Universidad Complutense de Madrid, Madrid, Spain.</span>
+          <span class="mark">23 Apr 2026</span>
+          <div>
+            <span class="title">Relational Information Towards a New Kind of Information in Quantum Mechanics</span>
+            <span class="venue">Weekly Meeting, Departamento de Física Teórica, Universidad Complutense de Madrid, Madrid, Spain.</span>
+          </div>
         </li>
         <li>
-          19/04/2026. <cite>Entanglement, fatti relativi e il significato di “informazione” nell’interpretazione relazionale della meccanica quantistica</cite>.
-          <span class="venue">Il Paradosso della realtà fisica 1985–2025, University of Urbino, Cesena, Italy.</span>
+          <span class="mark">19 Apr 2026</span>
+          <div>
+            <span class="title">Entanglement, fatti relativi e il significato di “informazione” nell’interpretazione relazionale della meccanica quantistica</span>
+            <span class="venue">Il Paradosso della realtà fisica 1985–2025, University of Urbino, Cesena, Italy.</span>
+          </div>
         </li>
         <li>
-          11/03/2026. <cite>Relational Information Towards a New Kind of Information in Quantum Mechanics</cite>.
-          <span class="venue">Jagiellonian University, Krakow, Poland.</span>
-        </li>
-        <li>
-          05/03/2026. <cite>Relational Information Towards a New Kind of Information in Quantum Mechanics</cite>.
-          <span class="venue">Katedra Teorii Prawdopodobieństwa i Statystyki WMiI UŁ wraz z Oddziałem Łódzkim PTM, University of Łódź, Łódź, Poland.</span>
-        </li>
-        <li>
-          17/12/2025. <cite>Once Again on von Neumann Entropy: Is It Always the Case That von Neumann Entropy Corresponds to Thermodynamic Entropy?</cite>.
-          <span class="venue">Philosophical Foundations of Thermodynamics, Pontificia Universidad Católica de Valparaíso, Valparaíso, Chile.</span>
-        </li>
-        <li>
-          20/11/2025. <cite>Relational Information: Towards a New Type of Information in Quantum Mechanics</cite>.
-          <span class="venue">Physics Meets Philosophy in Vienna, Institute for Quantum Optics and Quantum Information, Vienna, Austria.</span>
+          <span class="mark">11 Mar 2026</span>
+          <div>
+            <span class="title">Relational Information Towards a New Kind of Information in Quantum Mechanics</span>
+            <span class="venue">Jagiellonian University, Krakow, Poland.</span>
+          </div>
         </li>
       </ol>
+      <details>
+        <summary>Earlier talks (3)</summary>
+      <ol class="refs dated">
+        <li>
+          <span class="mark">5 Mar 2026</span>
+          <div>
+            <span class="title">Relational Information Towards a New Kind of Information in Quantum Mechanics</span>
+            <span class="venue">Katedra Teorii Prawdopodobieństwa i Statystyki WMiI UŁ wraz z Oddziałem Łódzkim PTM, University of Łódź, Łódź, Poland.</span>
+          </div>
+        </li>
+        <li>
+          <span class="mark">17 Dec 2025</span>
+          <div>
+            <span class="title">Once Again on von Neumann Entropy: Is It Always the Case That von Neumann Entropy Corresponds to Thermodynamic Entropy?</span>
+            <span class="venue">Philosophical Foundations of Thermodynamics, Pontificia Universidad Católica de Valparaíso, Valparaíso, Chile.</span>
+          </div>
+        </li>
+        <li>
+          <span class="mark">20 Nov 2025</span>
+          <div>
+            <span class="title">Relational Information: Towards a New Type of Information in Quantum Mechanics</span>
+            <span class="venue">Physics Meets Philosophy in Vienna, Institute for Quantum Optics and Quantum Information, Vienna, Austria.</span>
+          </div>
+        </li>
+      </ol>
+      </details>
     </div>
 
     <div class="group">
       <h3>Selected Presentations</h3>
-      <ol class="refs">
+      <ol class="refs dated">
         <li>
-          13/11/2026. <cite>AI Oath: A Brief Introduction</cite>.
-          <span class="venue">2nd SEPAI Conference, The Great Transformation: AI, Cities, and Democracy, IULM University, Milan, Italy.</span>
-          <a href="https://www.iulm.it/en/news-ed-eventi/news/conferenza-sepai" target="_blank" rel="noopener">Conference</a>
+          <span class="mark">13 Nov 2026</span>
+          <div>
+            <span class="title">AI Oath: A Brief Introduction</span>
+            <span class="venue">2nd SEPAI Conference, The Great Transformation: AI, Cities, and Democracy, IULM University, Milan, Italy.</span>
+            <span class="more"><a href="https://www.iulm.it/en/news-ed-eventi/news/conferenza-sepai" target="_blank" rel="noopener">Conference</a></span>
+          </div>
         </li>
         <li>
-          23/09/2026. <cite>Entanglement, Relative Facts, and the Meaning of Information in Relational Quantum Mechanics</cite>.
-          <span class="venue">The Warsaw Dialogues in the Philosophy of Physics 2026, Warsaw University of Technology, Warsaw, Poland.</span>
+          <span class="mark">23 Sep 2026</span>
+          <div>
+            <span class="title">Entanglement, Relative Facts, and the Meaning of Information in Relational Quantum Mechanics</span>
+            <span class="venue">The Warsaw Dialogues in the Philosophy of Physics 2026, Warsaw University of Technology, Warsaw, Poland.</span>
+          </div>
         </li>
         <li>
-          22/07/2026. <cite>Relational Information Towards a New Kind of Information in Quantum Mechanics</cite>.
-          <span class="venue">Asian Philosophy of Science Association (APSA) Conference 2026, NTU Singapore, Singapore.</span>
+          <span class="mark">22 Jul 2026</span>
+          <div>
+            <span class="title">Relational Information Towards a New Kind of Information in Quantum Mechanics</span>
+            <span class="venue">Asian Philosophy of Science Association (APSA) Conference 2026, NTU Singapore, Singapore.</span>
+          </div>
         </li>
         <li>
-          29/06/2026. <cite>Entanglement, Relative Facts, and the Meaning of Information in Relational Quantum Mechanics</cite>.
-          <span class="venue">SILFS Triennial International Conference 2026: Thinking the Future with Logic and the Philosophy of Sciences, Scuola Universitaria Superiore IUSS, Pavia, Italy.</span>
-        </li>
-        <li>
-          09/05/2026. <cite>Segal Entropy and the Notion of Information</cite>.
-          <span class="venue">Workshop: Perspectives on the Foundations of Information Theory and Statistical Mechanics, Università della Svizzera italiana, Lugano, Switzerland.</span>
-        </li>
-        <li>
-          10/12/2025. <cite>From “It from Bit” to Relational Quantum Mechanics: Wheeler and Rovelli in Historical and Conceptual Perspective</cite>.
-          <span class="venue">Towards a Quantum Culture: The Different Interpretations of Quantum Mechanics, Workshop of the Italian Society for the History of Physics, Università degli Studi di Milano, Milan, Italy.</span>
-        </li>
-        <li>
-          16/10/2025. <cite>Relational Quantum Mechanics and (Soft) Perspectivism</cite>.
-          <span class="venue">Philosophy of Science Conference on the Occasion of the 140th Anniversary of Niels Bohr’s Birth, Sofia, Bulgaria.</span>
-        </li>
-        <li>
-          12/08/2025. <cite>A (Quasi-)Mathematical Theory of Public Language</cite>.
-          <span class="venue">46th International Wittgenstein Symposium, Kirchberg am Wechsel, Austria.</span>
-        </li>
-        <li>
-          18/09/2024. <cite>From Shannon to von Neumann: A Partial Understanding of Information</cite>.
-          <span class="venue">XLIV National Congress of SISFA, Florence, Italy.</span>
-        </li>
-        <li>
-          04/08/2024. <cite>Exploring Quantum Information Processes through the Method of Abstraction: Quantum-Levels of Abstraction</cite>.
-          <span class="venue">XXV World Congress of Philosophy, Rome, Italy.</span>
+          <span class="mark">29 Jun 2026</span>
+          <div>
+            <span class="title">Entanglement, Relative Facts, and the Meaning of Information in Relational Quantum Mechanics</span>
+            <span class="venue">SILFS Triennial International Conference 2026: Thinking the Future with Logic and the Philosophy of Sciences, Scuola Universitaria Superiore IUSS, Pavia, Italy.</span>
+          </div>
         </li>
       </ol>
+      <details>
+        <summary>Earlier talks (6)</summary>
+      <ol class="refs dated">
+        <li>
+          <span class="mark">9 May 2026</span>
+          <div>
+            <span class="title">Segal Entropy and the Notion of Information</span>
+            <span class="venue">Workshop: Perspectives on the Foundations of Information Theory and Statistical Mechanics, Università della Svizzera italiana, Lugano, Switzerland.</span>
+          </div>
+        </li>
+        <li>
+          <span class="mark">10 Dec 2025</span>
+          <div>
+            <span class="title">From “It from Bit” to Relational Quantum Mechanics: Wheeler and Rovelli in Historical and Conceptual Perspective</span>
+            <span class="venue">Towards a Quantum Culture: The Different Interpretations of Quantum Mechanics, Workshop of the Italian Society for the History of Physics, Università degli Studi di Milano, Milan, Italy.</span>
+          </div>
+        </li>
+        <li>
+          <span class="mark">16 Oct 2025</span>
+          <div>
+            <span class="title">Relational Quantum Mechanics and (Soft) Perspectivism</span>
+            <span class="venue">Philosophy of Science Conference on the Occasion of the 140th Anniversary of Niels Bohr’s Birth, Sofia, Bulgaria.</span>
+          </div>
+        </li>
+        <li>
+          <span class="mark">12 Aug 2025</span>
+          <div>
+            <span class="title">A (Quasi-)Mathematical Theory of Public Language</span>
+            <span class="venue">46th International Wittgenstein Symposium, Kirchberg am Wechsel, Austria.</span>
+          </div>
+        </li>
+        <li>
+          <span class="mark">18 Sep 2024</span>
+          <div>
+            <span class="title">From Shannon to von Neumann: A Partial Understanding of Information</span>
+            <span class="venue">XLIV National Congress of SISFA, Florence, Italy.</span>
+          </div>
+        </li>
+        <li>
+          <span class="mark">4 Aug 2024</span>
+          <div>
+            <span class="title">Exploring Quantum Information Processes through the Method of Abstraction: Quantum-Levels of Abstraction</span>
+            <span class="venue">XXV World Congress of Philosophy, Rome, Italy.</span>
+          </div>
+        </li>
+      </ol>
+      </details>
     </div>
 
     <div class="group">
       <h3>Public Presentations</h3>
-      <ol class="refs">
+      <ol class="refs dated">
         <li>
-          20/04/2026. <cite>Certo per Incerto: Quanta Informazione</cite>.
-          <span class="venue">Facoltà di Teologia di Lugano, Lugano, Switzerland.</span>
+          <span class="mark">20 Apr 2026</span>
+          <div>
+            <span class="title">Certo per Incerto: Quanta Informazione</span>
+            <span class="venue">Facoltà di Teologia di Lugano, Lugano, Switzerland.</span>
+          </div>
         </li>
       </ol>
     </div>
@@ -608,6 +770,12 @@
       <p class="item">
         <span class="course">Logic, Game Theory and Happiness</span>, Sophia University Institute, Loppiano, Italy
         <span class="where">Course for master's students; co-taught with Marco Sanchioni</span>
+      </p>
+
+      <div class="year">2026</div>
+      <p class="item">
+        <span class="course">Introduction to the Philosophy of Thermodynamics</span>, Università della Svizzera italiana (USI), Lugano, Switzerland
+        <span class="where">Introductory course for philosophy students</span>
       </p>
 
       <div class="year">2025</div>
@@ -674,6 +842,16 @@
           <path d="M12 3 1 8l11 5 11-5-11-5Zm-7 8.18V15l7 3 7-3v-3.82l-7 3.18-7-3.18Z"/>
         </svg>
       </a>
+      <a href="https://orcid.org/0009-0004-1695-9846" target="_blank" rel="noopener" aria-label="ORCID" title="ORCID">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <text x="12" y="12" text-anchor="middle" dominant-baseline="central" font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" font-size="17">iD</text>
+        </svg>
+      </a>
+      <a href="https://philpeople.org/profiles/niccolo-covoni" target="_blank" rel="noopener" aria-label="PhilPapers / PhilPeople" title="PhilPapers / PhilPeople">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <text x="12" y="12" text-anchor="middle" dominant-baseline="central" font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" font-size="15">PP</text>
+        </svg>
+      </a>
     </div>
   </section>
 
@@ -682,7 +860,16 @@
 <footer>
   <p>© Niccolò Covoni</p>
   <p>My Erdős number is 4.</p>
-  <p>Built with HTML &amp; CSS &middot; Last updated November 2026</p>
+  <p class="made-with">
+    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" role="img">
+      <title>Claude, as an asterisk: a small footnote to Niccolò’s work</title>
+      <path d="M16 16L15.5 1.4M16 16L24.0 6.5M16 16L30.1 14.0M16 16L26.8 22.5M16 16L20.0 29.8M16 16L10.0 27.3M16 16L2.2 20.2M16 16L6.3 7.3" stroke-width="2.9"/>
+      <circle cx="16" cy="16" r="7.4" fill="currentColor" stroke="none"/>
+      <path d="M13.2 13.6v2.2M18.2 13.2v2.2" stroke="#000" stroke-width="1.7"/>
+    </svg>
+    Proudly made together with Claude
+  </p>
+  <p>Built with HTML &amp; CSS &middot; Last updated December 2026</p>
 </footer>
 
 </body>
